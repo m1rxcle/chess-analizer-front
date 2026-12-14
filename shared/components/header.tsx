@@ -1,10 +1,11 @@
 "use client"
 
-import { ChessQueen, ChevronLeft, Menu, X } from "lucide-react"
+import { ChessQueen, ChessQueenIcon, ChevronLeft, Menu, X } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { NAV_ITEMS } from "../constants"
+import { lobster } from "../lib/fonts"
 import { cn } from "../lib/utils"
 import { Button } from "../ui/button"
 
@@ -66,9 +67,9 @@ export const Header = ({ isHomePage = false }: Props) => {
 			<nav className="hidden lg:block relative px-10 py-5 border-b border-[#11151A]  background ">
 				<div className="relative flex items-center justify-between">
 					<Link href="/" className="flex items-center gap-2">
-						<ChessQueen color="green" size={30} />
-						<h1 className="text-xl font-bold text-primary">
-							Chess<span className="text-accent">Analyzer</span>
+						<ChessQueenIcon size={30} />
+						<h1 className={`${lobster.className} text-xl font-bold text-primary`}>
+							Chess<span className={`${lobster.className} text-accent`}>Analyzer</span>
 						</h1>
 					</Link>
 					{isHomePage ? (
@@ -92,7 +93,7 @@ export const Header = ({ isHomePage = false }: Props) => {
 					) : (
 						<Button
 							variant="link"
-							onClick={() => router.back()}
+							onClick={() => router.push("/")}
 							className="hover:no-underline bg-transparent py-4 border border-accent text-accent hover:bg-accent/30 hover:text-white transition-colors duration-300 ease-in-out cursor-pointer text-sm"
 						>
 							<ChevronLeft className="size-4" />

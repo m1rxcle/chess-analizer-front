@@ -1,5 +1,6 @@
 "use client"
 
+import { lobster } from "@/shared/lib/fonts"
 import type { TGame } from "@/types/game.type"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
@@ -30,7 +31,7 @@ export const Search = () => {
 				<TitleBadge className="search-left-content-item" text="Найдите игрока на Chess.com" />
 				<div className="space-y-2">
 					<h1 className="text-4xl  lg:text-7xl font-bold text-center lg:text-left search-left-content-item">
-						Найдите игрока и анализируйте <span className="text-accent">партии</span>
+						Найдите игрока и анализируйте <span className={`${lobster.className} text-accent`}>партии</span>
 					</h1>
 					<p className="text-secondary text-lg text-center lg:text-left lg:text-2xl search-left-content-item">
 						Введите никнейм игрока с Chess.com и получайте доступ ко всем его партиям и статистике.

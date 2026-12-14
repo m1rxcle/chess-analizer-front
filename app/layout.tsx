@@ -1,11 +1,7 @@
+import { nunito } from "@/shared/lib/fonts"
 import Provider from "@/shared/providers/provider"
 import type { Metadata } from "next"
-import { Nunito } from "next/font/google"
 import "./globals.css"
-
-const nunito = Nunito({
-	subsets: ["latin"],
-})
 
 export const metadata: Metadata = {
 	title: "Free chess analyzer",
