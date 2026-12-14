@@ -20,7 +20,7 @@ export const FindPlayerButton: React.FC<Props> = ({ className }) => {
 			className={cn(`bg-accent rounded-2xl py-8 px-10 cursor-pointer hover:bg-accent/80 transition-colors duration-300 ease-in-out`, className)}
 		>
 			<Search />
-			<span className="text-md md:text-lg lg:text-xl">Найти игрока</span>
+			<span className="font-light text-md md:text-lg lg:text-xl">Найти игрока</span>
 		</Button>
 	)
 }
