@@ -12,15 +12,15 @@
 
 ### Главная страница
 
-![Chess Analyzer — Главная страница](./screenshots/landing.png)
+![Chess Analyzer — Главная страница](./public/screenshots/landing.png)
 
 ### Просмотр партии
 
-![Chess Analyzer — Просмотр партии](./screenshots/search.png)
+![Chess Analyzer — Просмотр партии](./public/screenshots/search.png)
 
 ### Анализ партии
 
-![Chess Analyzer — Анализ партии](./screenshots/analyze.png)
+![Chess Analyzer — Анализ партии](./public/screenshots/analyze.png)
 
 ---
 
