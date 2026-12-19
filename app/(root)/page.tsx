@@ -24,10 +24,25 @@ export const metadata: Metadata = {
 		"Просмотр истории шахматных партий",
 	],
 	openGraph: {
-		title: "Chess Analyzer — бесплатный анализ шахматных партий",
-		description: "Анализируйте партии с помощью Stockfish, находите ошибки и улучшайте свою шахматную игру.",
-		type: "website",
 		siteName: "Chess Analyzer",
+		locale: "ru_RU",
+		type: "website",
+		images: [
+			{
+				url: "/images/hero.png",
+				width: 1200,
+				height: 630,
+				alt: "Chess Analyzer",
+			},
+		],
+	},
+
+	twitter: {
+		card: "summary_large_image",
+		images: ["/images/hero.png"],
+	},
+	alternates: {
+		canonical: "/",
 	},
 }
 
