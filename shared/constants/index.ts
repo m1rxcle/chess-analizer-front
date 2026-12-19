@@ -7,7 +7,7 @@ export const NAV_ITEMS: { id: number; title: string; link: string }[] = [
 	{
 		id: 1,
 		title: "Главная",
-		link: "",
+		link: "hero",
 	},
 	{
 		id: 2,

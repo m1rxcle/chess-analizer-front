@@ -70,7 +70,9 @@ export const PlayerGamesList = () => {
 				}
 			},
 			{
-				threshold: 1,
+				root: null,
+				rootMargin: "300px",
+				threshold: 0,
 			},
 		)
 
@@ -90,7 +92,7 @@ export const PlayerGamesList = () => {
 			<PlayerGames player={username} isRecentGames={false} gamesList={gamesList} className="mx-2 lg:mx-10 mb-5" />
 
 			{hasNextPage && (
-				<div ref={bottomRef} className="mb-20">
+				<div ref={bottomRef} className="mb-20 min-h-10">
 					{loading && <Loader2 className="animate-spin size-10 md:size-12 lg:size-18 text-accent text-center mx-auto" />}
 				</div>
 			)}

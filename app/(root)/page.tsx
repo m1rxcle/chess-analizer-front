@@ -3,6 +3,33 @@ import { FeaturesSection } from "@/shared/components/landing-components/features
 import { Footer } from "@/shared/components/landing-components/footer"
 import { HeroSection } from "@/shared/components/landing-components/hero"
 import { HowItWorksSection } from "@/shared/components/landing-components/how-it-works"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+	title: "Бесплатный анализ шахматных партий онлайн | Chess Analyzer",
+	description:
+		"Анализируйте шахматные партии онлайн с помощью Stockfish. Находите ошибки, неточности и зевки, изучайте качество каждого хода и улучшайте свою игру.",
+	authors: [{ name: "M1rxcle", url: "https://github.com/m1rxcle" }],
+	keywords: [
+		"chess",
+		"chess.js",
+		"next",
+		"full-stack",
+		"stockfish",
+		"Бесплатный анализ шахматных партий онлайн",
+		"Анализ партий Chess.com",
+		"Анализ ходов Stockfish",
+		"Поиск шахматистов Chess.com.",
+		"Ошибки, неточности и зевки в шахматах",
+		"Просмотр истории шахматных партий",
+	],
+	openGraph: {
+		title: "Chess Analyzer — бесплатный анализ шахматных партий",
+		description: "Анализируйте партии с помощью Stockfish, находите ошибки и улучшайте свою шахматную игру.",
+		type: "website",
+		siteName: "Chess Analyzer",
+	},
+}
 
 export default function HomePage() {
 	return (

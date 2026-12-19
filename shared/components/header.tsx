@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { NAV_ITEMS } from "../constants"
 import { lobster } from "../lib/fonts"
+import { getLenis } from "../lib/lenis"
 import { cn } from "../lib/utils"
 import { Button } from "../ui/button"
 
@@ -54,17 +55,25 @@ export const Header = ({ isHomePage = false }: Props) => {
 	}, [])
 
 	useEffect(() => {
+		const lenis = getLenis()
+
+		if (!lenis) return
+
 		if (isOpenBurger) {
-			document.body.style.overflow = "hidden"
+			lenis.stop()
 		} else {
-			document.body.style.overflow = "unset"
+			lenis.start()
+		}
+
+		return () => {
+			lenis.start()
 		}
 	}, [isOpenBurger])
 
 	return (
-		<header className="sticky top-0 z-50">
+		<header className="sticky top-0 z-50 ">
 			{/* DESKTOP */}
-			<nav className="hidden lg:block relative px-10 py-5 border-b border-[#11151A]  background ">
+			<nav className="hidden lg:block relative px-10 py-5  backdrop-blur-sm">
 				<div className="relative flex items-center justify-between">
 					<Link href="/" className="flex items-center gap-2">
 						<ChessQueenIcon size={30} />
@@ -105,13 +114,13 @@ export const Header = ({ isHomePage = false }: Props) => {
 
 			{/* MOBILE */}
 
-			<nav className="lg:hidden relative  border-b border-[#11151A] background">
+			<nav className="lg:hidden relative backdrop-blur-sm">
 				<div className="flex sticky top-0 z-50 h-20 items-center justify-between px-5">
 					<Link href="/" className="flex items-center gap-2">
 						<ChessQueen className="text-accent" size={30} />
 
 						<h1 className="text-xl font-bold text-primary">
-							Chess<span className="text-accent">Analyzer</span>
+							Chess<span className={`${lobster.className} text-accent`}>Analyzer</span>
 						</h1>
 					</Link>
 
@@ -137,7 +146,7 @@ export const Header = ({ isHomePage = false }: Props) => {
 
 				<div
 					className={cn(
-						"absolute left-0 top-full w-full border-b border-[#11151A] px-5  shadow-xl background transition-all duration-150 ease-in-out",
+						"absolute left-0 top-full w-full border-b border-[#11151A] background px-5 shadow-xl transition-all duration-150 ease-in-out",
 						isOpenBurger ? "h-screen opacity-100 py-8 pointer-events-auto" : "py-0 h-0 opacity-0 pointer-events-none",
 					)}
 				>
