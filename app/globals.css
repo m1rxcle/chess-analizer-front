@@ -1,3 +1,4 @@
+@import "lenis/dist/lenis.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -119,7 +120,7 @@
 
 @layer base {
 	* {
-		@apply border-border outline-ring/50 scroll-smooth;
+		@apply border-border outline-ring/50;
 	}
 	body {
 		@apply bg-background text-foreground selection:bg-accent/30 selection:text-accent;
@@ -127,6 +128,7 @@
 	html {
 		@apply font-sans;
 		background: #0c1016;
+		scroll-behavior: auto !important;
 	}
 }
 
