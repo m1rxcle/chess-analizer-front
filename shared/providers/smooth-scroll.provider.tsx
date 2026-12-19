@@ -10,6 +10,7 @@ export const SmoothScrollProvider = () => {
 			anchors: {
 				duration: 1.2,
 			},
+			allowNestedScroll: true,
 		})
 
 		setLenis(lenis)

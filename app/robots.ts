@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
 			allow: "/",
 			disallow: ["/search"],
 		},
-		sitemap: "https://YOUR-DOMAIN.com/sitemap.xml",
+		sitemap: "https://mira-chess.vercel.app/sitemap.xml",
 	}
 }
