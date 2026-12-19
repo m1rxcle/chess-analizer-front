@@ -29,9 +29,9 @@ export const metadata: Metadata = {
 		type: "website",
 		images: [
 			{
-				url: "/images/hero.png",
-				width: 1200,
-				height: 630,
+				url: "/images/og-image.png",
+				width: 844,
+				height: 604,
 				alt: "Chess Analyzer",
 			},
 		],
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 	twitter: {
 		card: "summary_large_image",
-		images: ["/images/hero.png"],
+		images: ["/images/og-image.png"],
 	},
 	alternates: {
 		canonical: "/",
