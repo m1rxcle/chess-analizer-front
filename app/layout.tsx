@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 	title: {
 		default: "Chess Analyzer — бесплатный анализ шахматных партий",
-		template: "%s | Chess Analyzer",
+		template: "",
 	},
 
 	applicationName: "Chess Analyzer",
