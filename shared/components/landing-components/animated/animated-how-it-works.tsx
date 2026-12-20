@@ -1,4 +1,5 @@
 import { Button } from "@/shared/ui/button"
+import { handleOnMouseMove } from "@/shared/utils/handle-on-mouse-move"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -59,7 +60,7 @@ export const AnimatedHowItWorks = () => {
 	return (
 		<section id="how-it-works" className="min-h-screen mx-5 md:mx-10 scroll-mt-24 overflow-hidden">
 			<div className="flex flex-col md:flex-row gap-10">
-				<div className="glass-effect px-8 py-10 rounded-3xl space-y-8 how-it-works-item">
+				<div onMouseMove={handleOnMouseMove} className="glass-effect px-8 py-10 rounded-3xl space-y-8 how-it-works-item">
 					<h1 className="text-2xl font-bold">Как это работает?</h1>
 
 					<div className="flex flex-col h-full gap-10 justify-around">
@@ -107,7 +108,7 @@ export const AnimatedHowItWorks = () => {
 					</div>
 				</div>
 
-				<div className="glass-effect rounded-3xl px-8 py-10 w-full how-it-works-item">
+				<div onMouseMove={handleOnMouseMove} className="glass-effect rounded-3xl px-8 py-10 w-full how-it-works-item">
 					<h1 className="text-2xl font-bold mb-8">Пример анализа</h1>
 					<div className="flex flex-col md:items-start gap-4 lg:flex-row lg:justify-between ">
 						<video className="rounded-lg w-full lg:w-1/2 pointer-events-none" src="/videos/how-it-works.mp4" muted autoPlay loop playsInline />

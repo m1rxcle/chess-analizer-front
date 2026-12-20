@@ -4,6 +4,7 @@ import useChessSound from "@/shared/hooks/use-chess-sound"
 import { cn } from "@/shared/lib/utils"
 import { getQualityIcon } from "@/shared/utils/get-quality-icon"
 import { MoveStatus } from "@/shared/utils/get-status-move"
+import { handleOnMouseMove } from "@/shared/utils/handle-on-mouse-move"
 import type { Quality } from "@/types/analyze-moves.type"
 import type { TPlayer } from "@/types/player.type"
 import { Loader2 } from "lucide-react"
@@ -89,7 +90,7 @@ export const CustomChessboard: React.FC<Props> = ({
 	const getEvaluationIcon = getQualityIcon(quality as Quality)
 
 	return (
-		<div className="flex-1 w-full glass-effect px-4 py-5 rounded-3xl max-w-175">
+		<div onMouseMove={handleOnMouseMove} className="flex-1 w-full glass-effect px-4 py-5 rounded-3xl max-w-175">
 			<div className="flex flex-col gap-2">
 				{loadingGame ? (
 					<PlayerNameSkeleton />

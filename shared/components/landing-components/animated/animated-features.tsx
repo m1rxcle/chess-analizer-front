@@ -1,5 +1,6 @@
 "use client"
 
+import { handleOnMouseMove } from "@/shared/utils/handle-on-mouse-move"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -33,7 +34,10 @@ export const AnimatedFeatures = () => {
 
 	return (
 		<section id="about" className="mb-40 scroll-mt-24">
-			<div className="flex flex-col items-center gap-5 justify-around lg:flex-row lg:items-start glass-effect mx-5 lg:mx-10 rounded-3xl py-10 px-8">
+			<div
+				onMouseMove={handleOnMouseMove}
+				className="flex flex-col items-center gap-5 justify-around lg:flex-row lg:items-start glass-effect mx-5 lg:mx-10 rounded-3xl py-10 px-8"
+			>
 				<div className="flex items-start gap-2 about-item">
 					<Gamepad2 className="text-accent size-10" />
 					<div className="flex flex-col justify-between gap-5">
