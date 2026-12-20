@@ -3,10 +3,10 @@
 import { cn } from "@/shared/lib/utils"
 import { convertTimeControl } from "@/shared/utils/convert-time-control"
 import type { TGame } from "@/types/game.type"
-import { ChevronRight, CircleSlash2, Minus, Plus } from "lucide-react"
+import { ChevronRight, CircleSlash2, Loader2, Minus, Plus } from "lucide-react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import React from "react"
+import React, { useState } from "react"
 import { Button } from "../../ui/button"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "../../ui/table"
 import { getGameDate } from "../../utils/get-game-date"
@@ -20,10 +20,20 @@ interface Props {
 }
 
 export const PlayerGames: React.FC<Props> = ({ gamesList, isRecentGames, player, className }) => {
+	const [isLoadingGame, setIsLoadingGame] = useState(false)
+
 	const router = useRouter()
 
+	const handleGetGame = (player: string, game: TGame) => {
+		if (!player) return
+
+		setIsLoadingGame(true)
+		router.push(`/${player}/game/${game.uuid}`)
+	}
+
 	return (
-		<div className={cn("glass-effect rounded-3xl ", className)}>
+		<div className={cn("glass-effect rounded-3xl relative", className)}>
+			{isLoadingGame && <Loader2 className="animate-spin w-10 h-10 text-accent absolute top-1/2 left-1/2 -translate-x-1/2" />}
 			<Table>
 				<TableHeader>
 					<TableRow className="border-accent bg-transparent hover:bg-transparent">
@@ -39,13 +49,9 @@ export const PlayerGames: React.FC<Props> = ({ gamesList, isRecentGames, player,
 
 						return (
 							<TableRow
-								onClick={() => {
-									if (player) {
-										router.push(`/${player}/game/${game.uuid}`)
-									}
-								}}
+								onClick={() => handleGetGame(player, game)}
 								key={game.uuid}
-								className="cursor-pointer border-accent hover:bg-accent/10 transition-colors duration-300 ease-in-out"
+								className={`${isLoadingGame && "opacity-50 pointer-events-none"} cursor-pointer border-accent hover:bg-accent/10 transition-colors duration-300 ease-in-out`}
 							>
 								<TableCell className="w-[100px]">
 									<div className="flex flex-col items-center gap-1">

@@ -21,7 +21,7 @@ export const AnimatedHero = () => {
 				<TitleBadge className="hero-item" text="Бесплатный анализ партий с Chess.com" />
 				<div className="space-y-2 ">
 					<h1 className="text-4xl  lg:text-7xl font-bold text-center md:text-left hero-item">
-						Анализируйте свои <span className={`${lobster.className} text-accent  `}>шахматные</span> партии
+						Анализируйте свои <span className={`${lobster.className} text-accent`}>шахматные</span> партии
 					</h1>
 					<p className="text-secondary text-lg text-center md:text-left lg:text-2xl hero-item">
 						Получайте детальный анализ с помощью Stockfish. Узнавайте свои ошибки, улучшайте игру и побеждайте.

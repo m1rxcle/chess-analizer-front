@@ -1,6 +1,7 @@
 import { cn } from "@/shared/lib/utils"
 import { convertToPairMove } from "@/shared/utils/convert-pair-moves"
 import { MoveStatus } from "@/shared/utils/get-status-move"
+import { handleOnMouseMove } from "@/shared/utils/handle-on-mouse-move"
 import type { TAnalyzeMoves } from "@/types/analyze-moves.type"
 import React from "react"
 import { AnalysisData } from "../analysis/analysis-data"
@@ -10,7 +11,6 @@ import { MakeAnalysisButton } from "./make-analysis-button"
 
 interface Props {
 	moves: string[]
-
 	currentMove: number
 	whitePlayer: string | undefined
 	blackPlayer: string | undefined
@@ -19,6 +19,7 @@ interface Props {
 	loadingGame: boolean
 	loadingAnalysis: boolean
 	loadingCurrentMoveAnalysis: boolean
+
 	handleShowAnalysis: () => void
 	setCurrentMove: (move: number) => void
 	firstMove: () => void
@@ -29,7 +30,6 @@ interface Props {
 
 export const GameDetails: React.FC<Props> = ({
 	moves,
-
 	currentMove,
 	whitePlayer,
 	blackPlayer,
@@ -50,7 +50,7 @@ export const GameDetails: React.FC<Props> = ({
 	const isCurrentBlackMove = currentMove > 0 && currentMove % 2 === 0
 
 	return (
-		<div className="glass-effect px-4 py-5 lg:px-8 lg:py-10 rounded-3xl space-y-8 ">
+		<div onMouseMove={handleOnMouseMove} className="glass-effect px-4 py-5 lg:px-8 lg:py-10 rounded-3xl space-y-8 ">
 			<div className="flex flex-col gap-10 h-full justify-between">
 				<ul className="hidden lg:flex lg:flex-col lg:items-start lg:max-h-80 lg:overflow-y-auto lg:scrollbar-thin lg:scrollbar-thumb-accent  lg:scrollbar-track-transparent">
 					{loadingGame || loadingAnalysis ? (
